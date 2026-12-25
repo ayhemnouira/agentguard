@@ -881,7 +881,8 @@
         "acr",
         "agentguard-api-audience",
         "roles",
-        "basic"
+        "basic",
+        "tool:customer.read"
       ],
       "optionalClientScopes": [
         "address",
@@ -1637,6 +1638,16 @@
           }
         }
       ]
+    },
+    {
+      "name": "tool:customer.read",
+      "description": "Allows an agent to look up a customer",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "include.in.openid.provider.metadata": "true",
+        "display.on.consent.screen": "false"
+      }
     }
   ],
   "defaultDefaultClientScopes": [
