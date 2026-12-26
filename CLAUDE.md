@@ -12,10 +12,18 @@ Current phase: v1 = secured API, scope checks, audit log, security tests, CI.
 - After each change: 2 lines on what it does and why.
 - Never write a whole feature in one go. Never commit for me.
 - Follow official docs (Keycloak 26.8, Spring Boot 4, Spring Security 7); name the page when relevant.
+
 ## Progress
-- Done: Docker Compose (Postgres 17, Keycloak 26.8), realm `agentguard`,
-  confidential client `support-agent` (client credentials, service account),
-  audience mapper adds `agentguard-api` to `aud`.
-- Next: remove default roles/scopes from support-agent; create Spring Boot 4
-  app in `gateway/` (Java 25) as OAuth2 resource server with issuer + audience
-  validation; `/api/whoami` endpoint; then tool scopes + audit log.
+- Done: Docker Compose (Postgres 17 on 5433, Keycloak 26.8 on 8080, localhost only).
+- Done: realm as code in `keycloak/agentguard-realm.json`, imported at startup.
+  It is skipped if the realm exists, so recreate the container after editing it.
+  Client secret comes from `.env` (not in Git).
+- Done: client `support-agent` (client credentials, audience `agentguard-api`,
+  no default roles, scope `tool:customer.read`).
+- Done: Spring Boot app in `gateway/` (port 8081): issuer + audience config,
+  `/api/whoami`, `/api/tools/customer-lookup` (needs `tool:customer.read`).
+- In progress: `SecurityRulesTest` (401 / 403 / 200).
+- Next: audit log (Liquibase + Postgres, allowed and denied calls); Testcontainers
+  tests with real tokens (expired, wrong audience); GitHub Actions (build, tests,
+  Trivy, secret detection); README with diagram and badge.
+- Later: `tool:customer.delete`, remove unused optional scopes from `support-agent`.
