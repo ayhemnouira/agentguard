@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-audit-log
+      author: ayhem
+      changes:
+        - createTable:
+            tableName: ______            # 1. the name of our table
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ______           # 2. which agent?
+                  type: varchar(255)
+                  constraints:
+                    nullable: ______     # 3. true = can be empty. Think: a call with no token
+              - column:
+                  name: http_method      # GET, POST, DELETE...
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ______           # 4. which URL did they call?
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ______           # 5. our answer: 200, 401 or 403
+                  type: int
+                  constraints:
+                    nullable: ______     # 6. true or false?

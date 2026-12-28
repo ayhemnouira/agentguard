@@ -1,0 +1,2 @@
+# Liquibase starts here. Each table change gets its own file, included below.
+databaseChangeLog: []
