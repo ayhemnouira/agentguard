@@ -4,7 +4,7 @@ databaseChangeLog:
       author: ayhem
       changes:
         - createTable:
-            tableName: ______            # 1. the name of our table
+            tableName: clau
             columns:
               - column:
                   name: id
@@ -19,22 +19,22 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
-                  name: ______           # 2. which agent?
+                  name: agent_id
                   type: varchar(255)
                   constraints:
-                    nullable: ______     # 3. true = can be empty. Think: a call with no token
+                    nullable: true
               - column:
                   name: http_method      # GET, POST, DELETE...
                   type: varchar(10)
                   constraints:
                     nullable: false
               - column:
-                  name: ______           # 4. which URL did they call?
+                  name: path
                   type: text
                   constraints:
                     nullable: false
               - column:
-                  name: ______           # 5. our answer: 200, 401 or 403
+                  name: status
                   type: int
                   constraints:
-                    nullable: ______     # 6. true or false?
+                    nullable: false
